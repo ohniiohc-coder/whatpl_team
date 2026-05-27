@@ -1,0 +1,576 @@
+﻿/* ══════════════════════════════════════════
+   PAGE — 전체 배경: smoke 이미지 + 분위기 gradient
+   ══════════════════════════════════════════ */
+.page {
+  position: relative;
+  padding-top: var(--nav-height);
+  padding-bottom: calc(var(--player-height) + 52px);
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 64px 68px 54px;
+  min-height: 310px;
+  overflow: hidden;
+}
+
+/* 좌 마젠타 / 우 블루 분위기 */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 52% 72% at  6% 55%, rgba(220,  0, 140, 0.13) 0%, transparent 58%),
+    radial-gradient(ellipse 52% 72% at 94% 50%, rgba(  0, 80, 225, 0.11) 0%, transparent 58%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 아래로 페이드 — layout 으로 자연스럽게 */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(5, 5, 18, 0.38) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+}
+
+.heroTitle {
+  font-size: clamp(36px, 4.8vw, 62px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.08;
+  color: #FFFFFF;
+  text-shadow:
+    0 0 52px rgba(200, 0, 145, 0.30),
+    0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.highlight {
+  background: linear-gradient(135deg, #ff6ec7 0%, #c44dff 50%, #4fc3f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.heroSub {
+  margin-top: 22px;
+  font-size: 16px;
+  color: rgba(200, 195, 218, 0.80);
+  font-weight: 400;
+  line-height: 1.78;
+  max-width: 480px;
+}
+
+/* 우측 원형 glow 장식 */
+.heroGlow {
+  position: absolute;
+  top: -30%;
+  right: -12%;
+  width: 760px;
+  height: 760px;
+  background: radial-gradient(ellipse at center,
+    rgba(175, 0, 225, 0.10) 0%,
+    rgba(  0, 100, 255, 0.07) 40%,
+    transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ══════════════════════════════════════════
+   SECTION DIVIDER
+   ══════════════════════════════════════════ */
+.sectionDivider {
+  height: 1px;
+  margin: 0 36px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(123, 47, 247, 0.45) 28%,
+    rgba(0, 198, 255, 0.38) 52%,
+    rgba(34, 211, 238, 0.25) 76%,
+    transparent 100%
+  );
+  box-shadow: 0 0 16px rgba(123, 47, 247, 0.18);
+}
+
+/* ══════════════════════════════════════════
+   70/30 레이아웃 — dark glass panel
+   ══════════════════════════════════════════ */
+.layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 24px;
+  padding: 38px 36px;
+  align-items: flex-start;
+  margin: 0 36px 52px;
+}
+
+.main {
+  flex: 7;
+  min-width: 0;
+}
+
+.side {
+  flex: 3;
+  min-width: 220px;
+  max-width: 300px;
+  position: sticky;
+  top: calc(var(--nav-height) + 20px);
+  max-height: calc(100vh - var(--nav-height) - 48px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.side::-webkit-scrollbar { width: 3px; }
+.side::-webkit-scrollbar-track { background: transparent; }
+.side::-webkit-scrollbar-thumb { background: rgba(123, 47, 247, 0.38); border-radius: 4px; }
+
+/* ══════════════════════════════════════════
+   메인 섹션
+   ══════════════════════════════════════════ */
+.section {
+  margin-bottom: 44px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.4px;
+  margin-bottom: 3px;
+}
+
+.sectionDesc {
+  font-size: 12px;
+  color: rgba(175, 170, 198, 0.65);
+  line-height: 1.5;
+}
+
+.sectionMore {
+  flex-shrink: 0;
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  color: rgba(175, 170, 198, 0.52);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.18s;
+  white-space: nowrap;
+}
+
+.sectionMore:hover { color: #f472b6; }
+
+/* 가로 스크롤 트랙 행 */
+.trackRow {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-top: 4px;
+  padding-bottom: 12px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.trackRow > * {
+  flex: 0 0 200px;
+}
+
+.trackRow::-webkit-scrollbar { height: 3px; }
+.trackRow::-webkit-scrollbar-track { background: transparent; }
+.trackRow::-webkit-scrollbar-thumb { background: rgba(123, 47, 247, 0.30); border-radius: 4px; }
+.trackRow::-webkit-scrollbar-thumb:hover { background: rgba(0, 198, 255, 0.48); }
+
+/* ══════════════════════════════════════════
+   사이드 위젯 — glass card
+   ══════════════════════════════════════════ */
+.widget {
+  background: rgba(255, 255, 255, 0.038);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.widget:hover {
+  border-color: rgba(200, 0, 160, 0.34);
+  box-shadow:
+    0 0 24px rgba(175, 0, 140, 0.10),
+    0 4px 18px rgba(0, 0, 0, 0.30);
+}
+
+.widgetTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(230, 225, 242, 0.92);
+  margin-bottom: 12px;
+  letter-spacing: -0.1px;
+}
+
+.widgetEmpty {
+  font-size: 12px;
+  color: rgba(160, 155, 182, 0.60);
+  text-align: center;
+  padding: 8px 0;
+  line-height: 1.6;
+}
+
+/* ── 인기 크리에이터 ── */
+.creatorList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.creatorItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+  margin: 0 -8px;
+}
+
+.creatorItem:hover {
+  background: rgba(200, 0, 160, 0.09);
+}
+
+.creatorAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.10);
+}
+
+.creatorInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.creatorName {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(230, 225, 242, 0.90);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.creatorMeta {
+  font-size: 11px;
+  color: rgba(160, 155, 182, 0.65);
+  margin-top: 1px;
+}
+
+/* ── 장르 바로가기 ── */
+.genreGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.genreChip {
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(190, 185, 212, 0.80);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.genreChip:hover {
+  color: #f472b6;
+  border-color: rgba(220, 0, 180, 0.52);
+  background: rgba(220, 0, 180, 0.09);
+  box-shadow: 0 0 10px rgba(220, 0, 180, 0.22);
+}
+
+/* ── 최근 들은 곡 ── */
+.recentList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recentCoverBtn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.recentCover {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  display: block;
+}
+
+.recentCoverOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.recentCoverBtn:hover .recentCoverOverlay {
+  opacity: 1;
+}
+
+.recentInfo {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.recentInfo:hover .recentTitle {
+  color: #f472b6;
+}
+
+.recentTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(230, 225, 242, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s;
+}
+
+.recentArtist {
+  font-size: 11px;
+  color: rgba(160, 155, 182, 0.65);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ══════════════════════════════════════════
+   스켈레톤
+   ══════════════════════════════════════════ */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+.skeletonHeader {
+  height: 18px;
+  width: 140px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(200, 0, 160, 0.08) 50%,
+    rgba(255,255,255,0.04) 75%);
+  background-size: 1200px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeletonRow {
+  display: flex;
+  gap: 14px;
+}
+
+.skeletonCard {
+  flex: 0 0 200px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.skeletonCover {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(200, 0, 160, 0.08) 50%,
+    rgba(255,255,255,0.04) 75%);
+  background-size: 1200px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeletonInfo {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeletonTitle {
+  height: 12px;
+  width: 70%;
+  border-radius: 4px;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(200, 0, 160, 0.08) 50%,
+    rgba(255,255,255,0.04) 75%);
+  background-size: 1200px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeletonArtist {
+  height: 10px;
+  width: 46%;
+  border-radius: 4px;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(200, 0, 160, 0.08) 50%,
+    rgba(255,255,255,0.04) 75%);
+  background-size: 1200px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* ══════════════════════════════════════════
+   빈 상태
+   ══════════════════════════════════════════ */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 72px 0;
+  color: rgba(160, 155, 182, 0.65);
+  font-size: 14px;
+}
+
+.emptyLink {
+  color: #f472b6;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.emptyLink:hover { text-decoration: underline; }
+
+/* ══════════════════════════════════════════
+   반응형
+   ══════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .layout {
+    margin: 0 24px 40px;
+    padding: 28px 24px;
+    gap: 20px;
+  }
+
+  .hero {
+    padding: 48px 48px 42px;
+  }
+
+  .side {
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 720px) {
+  .layout {
+    flex-direction: column;
+    margin: 0 16px 32px;
+    padding: 24px 20px;
+  }
+
+  .side {
+    width: 100%;
+    max-width: 100%;
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .widget {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 200px;
+  }
+
+  .hero {
+    padding: 60px 32px 52px;
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 48px 20px 44px;
+  }
+
+  .layout {
+    padding: 20px 16px;
+    margin: 0 10px 28px;
+    border-radius: 16px;
+  }
+
+  .side {
+    flex-direction: column;
+  }
+
+  .widget {
+    flex: 1 1 100%;
+  }
+
+  .trackRow > * {
+    flex: 0 0 170px;
+  }
+
+  .skeletonCard {
+    flex: 0 0 170px;
+  }
+}
